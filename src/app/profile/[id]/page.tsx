@@ -1,11 +1,30 @@
 //Now to grab id use ->{params}: any
 // Dynamic route: /profile/[id]
 
-export default async function UserProfile({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+// export default async function UserProfile({
+//   params,
+// }: {
+//   params: Promise<{ id: string }>;
+// }) {
+//   const { id } = await params;
+
+//   return (
+//     <div className="flex flex-col items-center justify-center min-h-screen py-2">
+//       <h1>Profile</h1>
+//       <hr />
+//       <p className="text-4xl">
+//         Profile page
+//         <span className="p-2 ml-2 rounded bg-orange-500 text-black">
+//           {id}
+//         </span>
+//       </p>
+//     </div>
+//   );
+// }
+
+import { Suspense } from "react";
+
+async function ProfileContent({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
 
   return (
@@ -14,10 +33,20 @@ export default async function UserProfile({
       <hr />
       <p className="text-4xl">
         Profile page
-        <span className="p-2 ml-2 rounded bg-orange-500 text-black">
-          {id}
-        </span>
+        <span className="p-2 ml-2 rounded bg-orange-500 text-black">{id}</span>
       </p>
     </div>
+  );
+}
+
+export default function UserProfile({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  return (
+    <Suspense fallback={<div>Loading profile...</div>}>
+      <ProfileContent params={params} />
+    </Suspense>
   );
 }
