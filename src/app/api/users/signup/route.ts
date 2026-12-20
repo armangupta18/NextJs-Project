@@ -9,6 +9,7 @@ import { NextRequest, NextResponse } from "next/server"
 
 //S4 To encrypt password
 import bcryptjs from "bcryptjs"
+import { sendEmail } from "@/helpers/mailer"
 
 connect()
 
@@ -42,6 +43,13 @@ export async function POST(request: NextRequest) {
       //save user in database, Saves the document in MongoDB., .save() returns a Promise, so use await.
       const savedUser = await newUser.save();
       console.log(savedUser);
+
+
+      //send verification email
+      await sendEmail({
+        email, emailType: "VERIFY",
+        userId: savedUser._id
+      })
 
       // Sending response
       return NextResponse.json({
